@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> DevFest</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="CSS/All.css">
+</head>
+<body>
+  <div class="app-layout">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark">DF</div>
+        <div class="brand-text">
+          <strong>DevFest Ops</strong>
+          <span>Dashboard</span>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="nav-link active">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="8" height="8" rx="1" />
+            <rect x="13" y="3" width="8" height="8" rx="1" />
+            <rect x="3" y="13" width="8" height="8" rx="1" />
+            <rect x="13" y="13" width="8" height="8" rx="1" />
+          </svg>
+          Dashboard
+        </a>
+        <a href="table.html" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="1" />
+            <path d="M3 9h18M3 14h18M9 4v16" />
+          </svg>
+          Projects Table
+        </a>
+        <a href="profile.html" class="nav-link">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+          </svg>
+          Profile
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn" onclick="log_out()">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+          𝕷𝖔𝖌 𝖔𝖚𝖙
+        </button>
+        
+      </div>
+      </div>
+    </aside>
+    <div class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+          </button>
+          <h1 class="page-title">Overview</h1>
+        </div>
+        <div class="topbar-right">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">🌙</button>
+          <a href="profile.html" class="topbar-profile">
+            <img class="avatar" id="topbarAvatar" src="file_00000000ab7c71f4896954e29214195b.png" alt="Profile picture">
+            <span class="topbar-profile-name" id="topbarName">Admin User</span>
+          </a>
+        </div>
+      </header>
+      <main class="page-content">
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-tag">SPEC-01</span>
+            <div class="stat-label">Total Projects</div>
+            <div class="stat-value">128</div>
+            <div class="stat-change up"> 6.2% vs last month</div>
+          </div>
+          <div class="stat-card accent-2">
+            <span class="stat-tag">SPEC-02</span>
+            <div class="stat-label">Active Projects</div>
+            <div class="stat-value">42</div>
+            <div class="stat-change up">  3.4% vs last month</div>
+          </div>
+          <div class="stat-card success">
+            <span class="stat-tag">SPEC-03</span>
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value">₦84.6M</div>
+            <div class="stat-change up"> 11.8% vs last month</div>
+          </div>
+          <div class="stat-card warning">
+            <span class="stat-tag">SPEC-04</span>
+            <div class="stat-label">Active Clients</div>
+            <div class="stat-value">57</div>
+            <div class="stat-change down">  1.1% vs last month</div>
+          </div>
+        </section>
+        <section class="charts-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>Monthly Revenue</h3>
+              <span>Line Chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Project Status</h3>
+              <span>Doughnut Chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+        </section>
+        <section class="charts-grid-row2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Projects by Type</h3>
+              <span>Bar Chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="typeChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="modal-overlay" id="logoutModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Log out?</h3>   
+      </div>
+      <p>Are you sure you want to log out of DevFest Ops Dashboard?</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="logoutCancel">Cancel</button>
+        <button class="btn btn-danger" id="logoutConfirm">Log Out</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    var modal = document.querySelector(".modal-overlay")
+    function log_out() {
+      modal.classList.add("open");
+    }
+    var cancel_logout = document.getElementById("logoutCancel").addEventListener('click', () =>{
+      modal.classList.remove("open");
+    })
+    var logOutUser = document.getElementById("logoutConfirm").addEventListener('click', () =>{
+      window.location.href = "login.html"
+
+    })
+  </script>
+  <div class="toast" id="toast"></div>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>
