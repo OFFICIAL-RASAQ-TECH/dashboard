@@ -50,7 +50,7 @@
         <div class="topbar-right">
           <button class="theme-toggle" id="themeToggle" >🌙</button>
           <a href="profile.html" class="topbar-profile">
-            <img class="avatar" id="topbarAvatar" src="file_00000000ab7c71f4896954e29214195b.png" alt="Profile picture">
+            <img class="avatar" id="topbarAvatar" src="79a34f4cb3ad337ae185f3c5c7fad1af.jpg" alt="Profile picture">
             <span class="topbar-profile-name" id="topbarName">Admin User</span>
           </a>
         </div>
@@ -62,21 +62,10 @@
             <span id="resultCount">0 results</span>
           </div>
           <div class="table-toolbar">
-            <input type="text" id="searchInput" class="search-input" placeholder="Search by project name..." onchange="Search()">
-            <!-- <div class="toolbar-controls">
-                <button onclick="all()">All Types</button>
-                <button onclick="steel()">Steel Construction</button>
-                <button onclick="estate()">Estate & Land</button>
-                <button onclick="building()">Building Contract</button>
-                <button onclick="merchandise()">Merchandise</button>
-                <button onclick="allstatus()">All Statuses</button>
-                <button onclick="active()">Active</button>
-                <button onclick="completed()">Completed</button>
-                <button onclick="pending()">Pending</button>
-            </div> -->
+            <input type="text" id="searchInput" class="search-input" placeholder="Search by project name..." onkeyup="filterTable()">
           </div>
           <div class="table-wrap">
-            <table id="products">
+            <table id="product">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -86,8 +75,9 @@
                   <th>Value</th>
                   <th>Action</th>
                 </tr>
-                
-              </thead>
+                </thead>
+              <tbody id="products">
+
               </tbody>
             </table>
           </div>
@@ -100,39 +90,22 @@
       </main>
     </div>
   </div>
-  <div class="modal-overlay" id="detailsModal">
+  
+ 
+    <div class="modal-overlay" id="logoutModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>Project Details</h3>
-        <button class="modal-close" id="detailsClose">&times;</button>
+        <h3>Log out?</h3>   
       </div>
-      <div class="modal-row"><span>Project ID</span><span id="detId"></span></div>
-      <div class="modal-row"><span>Project Name</span><span id="detName"></span></div>
-      <div class="modal-row"><span>Type</span><span id="detType"></span></div>
-      <div class="modal-row"><span>Status</span><span id="detStatus"></span></div>
-      <div class="modal-row"><span>Value</span><span id="detValue"></span></div>
-      <div class="modal-row"><span>Date</span><span id="detDate"></span></div>
-      <div class="modal-row"><span>Client</span><span id="detClient"></span></div>
-      <div class="modal-row"><span>Location</span><span id="detLocation"></span></div>
+      <p>Are you sure you want to log out of DevFest Ops Dashboard?</p>
       <div class="modal-actions">
-        <button class="btn btn-secondary" id="detailsCloseBtn">Close</button>
+        <button class="btn btn-secondary" id="logoutCancel">❌</button>
+        <button class="btn btn-danger" id="logoutConfirm">✔</button>
       </div>
     </div>
   </div>
-  <div class="modal-overlay" id="logoutModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>𝕷𝖔𝖌 𝖔𝖚𝖙?</h3>
-        <button class="modal-close" id="logoutClose">&times;</button>
-      </div>
-      <p>Are you sure you want to 𝕷𝖔𝖌 𝖔𝖚𝖙 of AGC Ops Dashboard?</p>
-      <div class="modal-actions">
-        <button class="btn btn-secondary" id="logoutCancel">Cancel</button>
-        <button class="btn btn-danger" id="logoutConfirm">𝕷𝖔𝖌 𝖔𝖚𝖙</button>
-      </div>
-    </div>
-  </div>
-  <div class="toast" id="toast"></div>
+   <div class="toast" id="toast"></div>
+  <script src="dashboard.js"></script>
   <script>
     const table = [
     {id:1,  ProductName:"Laptop",type:"Steel & Construction",status:"Active",value: 20},
@@ -156,47 +129,37 @@
     {id:19, ProductName:"Phone",type:"Steel & Construction",status:"Pendding",value:20},
     {id:20, ProductName:"Laptop", type:"Steel & Construction",status:"Completed",value:90}
 ]
-const products = document.getElementById("products");
 
-for (let i = 0; i < table.length; i++) {
-    const tables = table[i];
-      products.innerHTML +=`
+
+    const html = table.map((tables) => `
     <tr>
             <td>${tables.id}</td>
              <td>${tables.ProductName}</td>
              <td>${tables.type}</td>
              <td>${tables.status}</td>
              <td>${tables.value}</td>
-             
-    </tr>
-    `   
-    continue;
-    function pending() {
-      if (tables.status === "Pending") {
-        products.innerHTML +=`
-    <tr>
-            <td>${tables.id}</td>
-             <td>${tables.ProductName}</td>
-             <td>${tables.type}</td>
-             <td>${tables.status}</td>
-             <td>${tables.value}</td>
-             <td><button>Edit</button></td>
-    </tr>
-    `   
+             <td><button class="btn btn-primary">View</button></td>
+    </tr> 
+    `).join('');
+    const show = document.getElementById("products"); 
+    show.innerHTML = html;
     
-    }
-    }
-continue;
-      
-  }
   
-function Search(e) {
-  e.target.value;
-  e.preventDefault;
-  table.filter(
-      table.ProductName.toLowerCase().includes()
+function filterTable() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const filtered = table.filter((item) =>  
+    item.ProductName.toLowerCase().includes(input) 
   )
+    show.innerHTML = filtered.map((tables) => `
+    <tr>
+            <td>${tables.id}</td>
+             <td>${tables.ProductName}</td>
+             <td>${tables.type}</td>
+             <td>${tables.status}</td>
+             <td>${tables.value}</td>
+    </tr>
+    `).join('');
 }
-  </script>
+</script>
 </body>
 </html>

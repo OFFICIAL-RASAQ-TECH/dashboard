@@ -48,12 +48,8 @@
         </a>
       </nav>
       <div class="sidebar-footer">
-        <button class="logout-btn" id="logoutBtn">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <path d="M16 17l5-5-5-5" />
-            <path d="M21 12H9" />
-          </svg>
+        <button class="logout-btn" id="logoutBtn" onclick="log_out()">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
           𝕷𝖔𝖌 𝖔𝖚𝖙
         </button>
       </div>
@@ -71,7 +67,7 @@
         <div class="topbar-right">
           <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">🌙</button>
           <a href="profile.html" class="topbar-profile">
-            <img class="avatar" id="topbarAvatar" src="file_00000000ab7c71f4896954e29214195b.png" alt="Profile picture">
+            <img class="avatar" id="topbarAvatar" src="79a34f4cb3ad337ae185f3c5c7fad1af.jpg" alt="Profile picture">
             <span class="topbar-profile-name" id="topbarName">Admin User</span>
           </a>
         </div>
@@ -80,7 +76,7 @@
         <div class="card" style="margin-bottom: 18px;">
           <div class="profile-header">
             <div class="profile-pic-wrap">
-              <img class="avatar-lg" id="profilePic" src="file_00000000ab7c71f4896954e29214195b.png"
+              <img class="avatar-lg" id="profilePic" src="79a34f4cb3ad337ae185f3c5c7fad1af.jpg"
                 alt="Profile picture">
             </div>
             <div style="flex:1;">
@@ -106,23 +102,28 @@
             </div>
           </div>
           <div style="margin-top: 14px;">
-            <div class="info-row"><span>Bio</span><span id="infoBio">Manages day-to-day operations across AGC's
-                construction, estate, and merchandise divisions.</span></div>
+            <div class="info-row"><span>Bio</span><span id="infoBio">Let go stright to the point</span></div>
           </div>
         </div>
       </main>
     </div>
   </div>
-  <div class="modal-overlay" id="editModal">
+  
+  <div class="modal-overlay" id="logoutModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>Edit Profile</h3>
-        <button class="modal-close" id="editClose">&times;</button>
+        <h3>Log out?</h3>   
+      </div>
+      <p>Are you sure you want to logout from DevFest Operating System</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="logoutCancel">❌</button>
+        <button class="btn btn-danger" id="logoutConfirm">✔</button>
       </div>
     </div>
   </div>
   <div class="toast" id="toast"></div>
   <script src="table.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 
 </html>

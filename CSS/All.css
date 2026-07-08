@@ -330,10 +330,10 @@ img {
     font-size: 12px;
 }
 .stat-change.up {
-    color: var(--success);
+    color:brown;
 }
 .stat-change.down {
-    color: var(--danger);
+    color:brown;
 }
 .card {
     background-color: var(--surface);
